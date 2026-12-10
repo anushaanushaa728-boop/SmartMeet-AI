@@ -1,0 +1,41 @@
+
+{
+  "meeting_id": "M001",
+  "segments": [
+    {
+      "segment_id": "S001",
+      "speaker_id": "SPK1",
+      "start": 5.0,
+      "end": 9.0,
+      "text": "We need to complete the project by Friday."
+    },
+    {
+      "segment_id": "S002",
+      "speaker_id": "SPK2",
+      "start": 12.0,
+      "end": 16.0,
+      "text": "Howdu, Friday olage complete madona."
+    },
+    {
+      "segment_id": "S003",
+      "speaker_id": "SPK1",
+      "start": 20.0,
+      "end": 24.0,
+      "text": "Ravi will prepare the PPT."
+    },
+    {
+      "segment_id": "S004",
+      "speaker_id": "SPK2",
+      "start": 28.0,
+      "end": 32.0,
+      "text": "Naanu PPT prepare madthini."
+    },
+    {
+      "segment_id": "S005",
+      "speaker_id": "SPK3",
+      "start": 35.0,
+      "end": 39.0,
+      "text": "Budget innu decide madilla."
+    }
+  ]
+}

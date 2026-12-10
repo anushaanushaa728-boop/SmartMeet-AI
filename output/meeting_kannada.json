@@ -1,0 +1,13 @@
+{
+    "project": "SmartMeet AI",
+    "language": "kn",
+    "audio_file": "kannada_english_meeting.wav.mpeg",
+    "segments": [
+        {
+            "segment_id": 1,
+            "start": 0.0,
+            "end": 4.0,
+            "text": "Today we will discuss our smart meet-up AI mini project"
+        }
+    ]
+}

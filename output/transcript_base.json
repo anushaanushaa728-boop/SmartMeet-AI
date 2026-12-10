@@ -1,0 +1,13 @@
+{
+    "project": "SmartMeet AI",
+    "language": "kn",
+    "audio_file": "kannada_english_test.mp3.mpeg",
+    "segments": [
+        {
+            "segment_id": 1,
+            "start": 0.0,
+            "end": 2.98,
+            "text": "hasn't complete until tomorrow now testing mode"
+        }
+    ]
+}

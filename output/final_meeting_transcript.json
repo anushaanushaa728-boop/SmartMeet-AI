@@ -1,0 +1,55 @@
+{
+    "project": "SmartMeet AI",
+    "language": "en",
+    "audio_file": "meeting_recording.MP3.mp3",
+    "segments": [
+        {
+            "segment_id": 1,
+            "start": 0.0,
+            "end": 4.88,
+            "text": "Today, we will discuss about SmartMeet AI mini project"
+        },
+        {
+            "segment_id": 2,
+            "start": 4.88,
+            "end": 9.92,
+            "text": "Our project is designed to generate meeting minutes automatically"
+        },
+        {
+            "segment_id": 3,
+            "start": 9.92,
+            "end": 14.16,
+            "text": "Yes, first, we need to complete speech recognition model"
+        },
+        {
+            "segment_id": 4,
+            "start": 14.16,
+            "end": 18.4,
+            "text": "We are using Faster-Whisper to convert audio into test"
+        },
+        {
+            "segment_id": 5,
+            "start": 18.4,
+            "end": 22.72,
+            "text": "Correct, next week, we need to complete transcription, testing,"
+        },
+        {
+            "segment_id": 6,
+            "start": 22.72,
+            "end": 26.88,
+            "text": "also, we need to test Kannada and English mixed speech"
+        },
+        {
+            "segment_id": 7,
+            "start": 27.44,
+            "end": 32.56,
+            "text": "Okay, the deadline is Friday, all of you complete the models"
+        },
+        {
+            "segment_id": 8,
+            "start": 32.56,
+            "end": 35.36,
+            "text": "and share the progress with the team"
+        }
+    ]
+}

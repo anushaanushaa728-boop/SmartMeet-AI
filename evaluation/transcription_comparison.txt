@@ -1,0 +1,182 @@
+========================================
+FINAL EVALUATION SUMMARY - MEMBER 1
+========================================
+
+1. Speech Recognition Model:
+Faster-Whisper Small model was selected as the
+main model with CPU and int8 configuration.
+
+2. Language Support:
+Kannada language setting was tested for
+Kannada-English mixed speech.
+
+3. Glossary:
+A glossary containing 16 Kannada-English
+project-related terms was integrated.
+It helped recognize the project name
+"SmartMeet AI" more accurately in one test.
+
+4. Model Comparison:
+Small model produced a more understandable
+transcript than Base model for the short test audio.
+
+5. Evaluation Metrics:
+WER: 112.50%
+CER: 61.40%
+Kannada Word Recall: 0.00%
+
+6. JSON Output:
+The system generates JSON containing:
+- Project name
+- Detected language
+- Audio filename
+- Segment ID
+- Start time
+- End time
+- Recognized text
+
+7. Limitations:
+The short Kannada-English test recording was
+transcribed mainly in English instead of
+preserving Kannada words in Kannada script.
+Further testing and improvements are required.
+
+Conclusion:
+The speech recognition module was implemented
+using Faster-Whisper. Model comparison,
+glossary integration, timestamp preservation,
+JSON generation, and evaluation were completed.
+# SMARTMEET AI
+## Speech Recognition Experiment Report
+
+### 1. Model Details
+- Model: Faster-Whisper
+- Model size: Small
+- Device: CPU
+- Compute type: INT8
+- Audio file: kannada_english_test.mp3.mpeg
+
+### 2. Experiment Results
+
+**Experiment 1: Automatic Language Detection**
+- Language setting: Automatic
+- Detected language: Kannada (kn)
+- Transcription: the project is complete, tomorrow we will do the testing
+
+**Experiment 2: Forced English**
+- Language setting: English (en)
+- Detected language: English (en)
+- Transcription: The project is complete, tomorrow we will do the testing
+
+**Experiment 3: Forced Kannada**
+- Language setting: Kannada (kn)
+- Terminal output reported language: English (en)
+- Transcription: The project is complete, tomorrow we will do the testing
+
+### 3. Observation
+All three configurations produced English-script transcription for this test recording. Automatic detection initially identified Kannada, but the recognized sentence was in English.
+
+### 4. Conclusion
+Faster-Whisper successfully generated a transcript and saved the results in JSON format. Further testing is required to improve Kannada-English mixed-speech recognition.
+
+### 5. Output Files
+- transcript.json
+- transcript_english.json
+- transcript_kannada.json
+### 6. Second Recording Experiments
+
+Audio: kannada_english_meeting.wav.mpeg
+
+Experiment 4: Automatic Detection
+Detected language: en
+Transcription: Even today we will discuss our SmartMeta AI mini project.
+
+Experiment 5: Forced Kannada
+Detected language: kn
+Transcription: Today we will discuss our smart meet-up AI mini project.
+
+Observation:
+Changing the language setting changed the recognized sentence.
+However, Kannada script was not preserved in either result.
+
+### Experiment 6: Glossary Integration
+
+Audio: kannada_english_meeting.wav.mpeg
+
+Without Glossary:
+Today we will discuss our smart meet-up AI mini project.
+
+With Glossary:
+Today we will discuss our SmartMeet AI mini project.
+
+Glossary terms loaded: 16
+
+Observation:
+The glossary prompt improved recognition of the project name.
+The output preserved timestamps and segment IDs in JSON format.
+Language detected: Kannada (kn).
+### Experiment 7: Evaluation of English Configuration
+
+Audio: kannada_english_test.mp3.mpeg
+Configuration: English
+
+WER: 112.50%
+CER: 61.40%
+Kannada Word Recall: 0.00%
+Kannada words recognized: 0/4
+
+Observation:
+The model recognized the sentence mainly in English.
+Kannada words were not preserved in Kannada script.
+### Experiment 8: English vs Kannada Configuration
+
+Audio: kannada_english_test.mp3.mpeg
+
+English Configuration:
+WER: 112.50%
+CER: 61.40%
+Kannada Word Recall: 0.00%
+
+Kannada Configuration:
+WER: 112.50%
+CER: 61.40%
+Kannada Word Recall: 0.00%
+
+Observation:
+Both configurations produced the same English transcript.
+Forced Kannada language detection did not preserve Kannada script
+for this recording.
+### Experiment 9: Transcription Without Glossary
+
+Audio: kannada_english_test.mp3.mpeg
+Model: Faster-Whisper Small
+Language: Kannada (kn)
+
+With Glossary:
+The project is complete, tomorrow we will do the testing
+
+Without Glossary:
+the project is complete, tomorrow we will do the testing
+
+Observation:
+Both configurations produced nearly identical transcripts.
+The glossary did not improve Kannada-script recognition
+for this recording.
+### Experiment 10: Small vs Base Model
+
+Audio: kannada_english_test.mp3.mpeg
+
+Small Model:
+The project is complete, tomorrow we will do the testing
+
+Base Model:
+hasn't complete until tomorrow now testing mode
+
+Observation:
+The Small model produced a more understandable transcript
+than the Base model for this recording.
+Note:
+WER and CER measure exact text matching.
+Since the reference contains both Kannada and English
+while the recognized transcript is mainly English,
+these scores do not fully represent semantic accuracy.

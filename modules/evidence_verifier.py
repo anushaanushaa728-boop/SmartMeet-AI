@@ -1,11 +1,7 @@
 
-from sentence_transformers import SentenceTransformer, util
+import re
+from difflib import SequenceMatcher
 
-# Load the AI model
-model = SentenceTransformer("all-MiniLM-L6-v2")
-
-
-# Words that can reverse a statement's meaning
 NEGATION_WORDS = {
     "not", "no", "never", "cannot", "can't",
     "won't", "wouldn't", "shouldn't", "isn't",
@@ -13,90 +9,149 @@ NEGATION_WORDS = {
 }
 
 
-def has_negation(sentence):
-    """Check whether a sentence contains negation."""
-    words = (
-        sentence.lower()
-        .replace(".", "")
-        .replace(",", "")
-        .split()
-    )
+def tokenize(sentence):
+    return re.findall(r"\b[\w']+\b", sentence.lower())
 
-    return any(word in NEGATION_WORDS for word in words)
+
+def has_negation(sentence):
+    return any(word in NEGATION_WORDS for word in tokenize(sentence))
 
 
 def get_confidence(score):
-    """Calculate a confidence category from similarity."""
-
     if score >= 0.75:
         return "High"
-
     elif score >= 0.50:
         return "Medium"
+    return "Low"
 
-    else:
-        return "Low"
+
+def calculate_similarity(text1, text2):
+    words1 = set(tokenize(text1))
+    words2 = set(tokenize(text2))
+
+    if not words1 or not words2:
+        return 0.0
+
+    overlap = len(words1 & words2) / len(words1 | words2)
+
+    sequence = SequenceMatcher(
+        None, text1.lower(), text2.lower()
+    ).ratio()
+
+    return (0.7 * overlap) + (0.3 * sequence)
 
 
 def verify_decisions(decisions, meeting_data):
-    """Compare decisions with transcript evidence."""
-
     results = []
 
+    segments = meeting_data.get("segments", [])
+
     for decision in decisions:
-
         decision_text = decision["decision_text"]
+        source_id = decision.get("evidence_segment_id")
 
-        best_score = 0
-        best_segment = None
+        # Find the original transcript segment.
+        source_segment = next(
+            (
+                segment for segment in segments
+                if str(segment.get("segment_id")) == str(source_id)
+            ),
+            None
+        )
 
-        decision_embedding = model.encode(decision_text)
+        if source_segment is None:
+            results.append({
+                "decision_id": decision["decision_id"],
+                "decision_text": decision_text,
+                "evidence": None,
+                "similarity": 0.0,
+                "status": "Unverified",
+                "confidence": "Low"
+            })
+            continue
 
-        for segment in meeting_data["segments"]:
+        source_text = source_segment.get("text", "")
 
-            evidence_text = segment["text"]
+        # The original segment is the primary evidence.
+        source_score = calculate_similarity(
+            decision_text, source_text
+        )
 
-            evidence_embedding = model.encode(evidence_text)
+        if source_score >= 0.65:
+            status = (
+                "Contradicted"
+                if has_negation(decision_text)
+                != has_negation(source_text)
+                else "Verified"
+            )
 
-            similarity = util.cos_sim(
-                decision_embedding,
-                evidence_embedding
-            ).item()
-
-            if similarity > best_score:
-                best_score = similarity
-                best_segment = segment
-
-        # Determine verification status
-        if best_segment is None:
-            status = "Unverified"
-
-        elif (
-            best_score >= 0.65
-            and has_negation(decision_text)
-            != has_negation(best_segment["text"])
-        ):
-            status = "Contradicted"
-
-        elif best_score >= 0.65:
-            status = "Verified"
-
-        elif best_score >= 0.40:
-            status = "Uncertain"
+            final_score = source_score
+            selected_segment = source_segment
 
         else:
-            status = "Unverified"
+            # Search other segments for possible supporting evidence.
+            best_segment = None
+            best_score = 0.0
+            contradiction_segment = None
+            contradiction_score = 0.0
 
-        # Calculate confidence category
-        confidence = get_confidence(best_score)
+            for segment in segments:
+                if str(segment.get("segment_id")) == str(source_id):
+                    continue
+
+                evidence_text = segment.get("text", "")
+
+                similarity = calculate_similarity(
+                    decision_text, evidence_text
+                )
+
+                if (
+                    similarity >= 0.65
+                    and has_negation(decision_text)
+                    != has_negation(evidence_text)
+                    and similarity > contradiction_score
+                ):
+                    contradiction_score = similarity
+                    contradiction_segment = segment
+
+                elif (
+                    similarity > best_score
+                    and has_negation(decision_text)
+                    == has_negation(evidence_text)
+                ):
+                    best_score = similarity
+                    best_segment = segment
+
+            if contradiction_segment is not None:
+                status = "Contradicted"
+                selected_segment = contradiction_segment
+                final_score = contradiction_score
+
+            elif best_segment is not None and best_score >= 0.65:
+                status = "Verified"
+                selected_segment = best_segment
+                final_score = best_score
+
+            elif best_segment is not None and best_score >= 0.25:
+                status = "Uncertain"
+                selected_segment = best_segment
+                final_score = best_score
+
+            else:
+                status = "Unverified"
+                selected_segment = None
+                final_score = 0.0
 
         results.append({
             "decision_id": decision["decision_id"],
             "decision_text": decision_text,
-            "evidence": best_segment["text"] if best_segment else None,
-            "similarity": round(best_score, 2),
+            "evidence": (
+                selected_segment["text"]
+                if selected_segment else None
+            ),
+            "similarity": round(final_score, 2),
             "status": status,
-            "confidence": confidence
+            "confidence": get_confidence(final_score)
         })
 
     return results

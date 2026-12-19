@@ -20,3 +20,15 @@ __pycache__/
 # Operating system files
 .DS_Store
 Thumbs.db
+# Audio recordings
+audio/
+
+# Generated output
+output/
+
+# Python test cache
+.pytest_cache/
+
+# Temporary files
+*.tmp
+*.log

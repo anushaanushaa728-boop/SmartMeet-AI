@@ -1,0 +1,303 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f6fb;
+  color: #f0f0f0;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+  width: 250px;
+  background: #171b35;
+  color: white;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  height: 100vh;
+}
+
+.logo {
+  font-size: 25px;
+  margin-bottom: 50px;
+}
+
+.logo span {
+  color: #a78bfa;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar nav a {
+  color: #c5c8dc;
+  text-decoration: none;
+  padding: 14px;
+  border-radius: 9px;
+  transition: 0.2s;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background: #34395e;
+  color: white;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  color: #c5c8dc;
+  line-height: 1.8;
+}
+
+/* Main content */
+
+.main-content {
+  margin-left: 250px;
+  padding: 35px;
+  width: calc(100% - 250px);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.topbar h1 {
+  font-size: 28px;
+}
+
+.topbar p {
+  color: #85899e;
+  margin-top: 7px;
+}
+
+.profile {
+  background: #7254d6;
+  color: white;
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+/* Welcome section */
+
+.welcome {
+  background: linear-gradient(120deg, #292d55, #7254d6);
+  color: white;
+  padding: 35px;
+  border-radius: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.eyebrow {
+  color: #d4c9ff;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.welcome h2 {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.welcome p {
+  line-height: 1.7;
+  max-width: 650px;
+}
+
+.welcome-icon {
+  font-size: 65px;
+  margin: 0 25px;
+}
+
+/* Statistics */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card,
+.result-card {
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+}
+
+.stat-card span {
+  font-size: 25px;
+}
+
+.stat-card h3 {
+  color: #777b90;
+  font-size: 14px;
+  margin: 15px 0 8px;
+}
+
+.stat-card strong {
+  font-size: 28px;
+}
+
+/* Upload section */
+
+.upload-section {
+  background: white;
+  padding: 28px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+}
+
+.upload-section h2 {
+  margin-bottom: 10px;
+}
+
+.upload-section > p {
+  color: #85899e;
+  margin-bottom: 22px;
+}
+
+.upload-box {
+  border: 2px dashed #c7b9f5;
+  background: #faf9ff;
+  border-radius: 12px;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+}
+
+.upload-icon {
+  font-size: 35px;
+}
+
+.upload-box p {
+  color: #85899e;
+  font-size: 13px;
+}
+
+.upload-box input {
+  display: none;
+}
+
+.upload-button {
+  background: #7254d6;
+  color: white;
+  padding: 11px 22px;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+.file-selected {
+  margin-top: 15px;
+  color: #23845b;
+}
+
+/* Results */
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.result-card {
+  min-height: 175px;
+}
+
+.result-card h2 {
+  font-size: 18px;
+  margin-bottom: 17px;
+}
+
+.result-card p {
+  color: #85899e;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.status {
+  display: inline-block;
+  background: #f0edff;
+  color: #7254d6;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #9295a6;
+  font-size: 13px;
+  margin-top: 35px;
+}
+
+/* Responsive design */
+
+@media (max-width: 850px) {
+  .sidebar {
+    width: 190px;
+  }
+
+  .main-content {
+    margin-left: 190px;
+    width: calc(100% - 190px);
+    padding: 20px;
+  }
+
+  .stats,
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-icon {
+    display: none;
+  }
+}
+
+@media (max-width: 550px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+    padding: 18px;
+  }
+
+  .welcome h2 {
+    font-size: 22px;
+  }
+}
